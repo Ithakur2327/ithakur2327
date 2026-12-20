@@ -1,0 +1,327 @@
+{
+  "name": "Indresh Thakur",
+  "first": "Indresh",
+  "last": "Thakur",
+  "role": "AI Software Engineer",
+  "tagline": [
+    "I build agents, RAG systems and the",
+    "full-stack products around them."
+  ],
+  "status": "Open to AI and full-stack roles",
+  "location": "Noida, India",
+  "github": "Ithakur2327",
+  "reposUrl": "https://github.com/Ithakur2327?tab=repositories",
+  "leetcode": {
+    "user": "IThakur09",
+    "fallback": {
+      "solved": 800,
+      "rating": 1600,
+      "plus": true
+    }
+  },
+  "codechef": {
+    "user": "",
+    "fallback": {
+      "rating": 1400
+    }
+  },
+  "codeforces": {
+    "user": "",
+    "fallback": {
+      "rating": 1000,
+      "plus": true
+    }
+  },
+  "links": [
+    {
+      "id": "portfolio",
+      "label": "Portfolio",
+      "icon": "globe",
+      "url": "https://ithakur.vercel.app"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "icon": "linkedin",
+      "url": "https://www.linkedin.com/in/ithakur09/"
+    },
+    {
+      "id": "x",
+      "label": "X",
+      "icon": "x",
+      "url": "https://x.com/ithakur__"
+    },
+    {
+      "id": "leetcode",
+      "label": "LeetCode",
+      "icon": "leetcode",
+      "url": "https://leetcode.com/IThakur09"
+    },
+    {
+      "id": "email",
+      "label": "Email",
+      "icon": "mail",
+      "url": "mailto:ithakur2327@gmail.com"
+    }
+  ],
+  "state": [
+    [
+      "building",
+      "agent workflows, RAG systems, full-stack apps"
+    ],
+    [
+      "now",
+      "freelance full-stack developer since Dec 2025"
+    ],
+    [
+      "studying",
+      "B.Tech CSE (AI) at NIET, Greater Noida"
+    ],
+    [
+      "exploring",
+      "multi-agent orchestration and agentic AI"
+    ]
+  ],
+  "projects": [
+    {
+      "id": "flowforge",
+      "name": "FlowForge",
+      "repo": "FlowForgeAI",
+      "pitch": "Runs multi-step AI workflows that survive failures. A supervisor routes work to specialist agents that call tools over MCP, every step is checkpointed in PostgreSQL so a run can resume, and risky actions pause for human approval.",
+      "tags": [
+        "Python",
+        "FastAPI",
+        "LangGraph",
+        "PostgreSQL",
+        "MCP"
+      ],
+      "url": "https://github.com/Ithakur2327/FlowForgeAI",
+      "cta": "View on GitHub",
+      "alt": "FlowForge: Runs multi-step AI workflows that survive failures. A supervisor routes work to specialist agents that call tools over MCP, every step is checkpointed in PostgreSQL so a run can resume, and risky actions pause for human approval."
+    },
+    {
+      "id": "querypilot",
+      "name": "QueryPilot",
+      "repo": "QueryPilot",
+      "pitch": "Ask your database questions in plain English. It writes the SQL, validates it with SQLGlot, waits for human review, runs it on the supported databases and explains the result. LangGraph retries and corrects queries that fail.",
+      "tags": [
+        "Python",
+        "FastAPI",
+        "LangGraph",
+        "SQLGlot",
+        "Next.js"
+      ],
+      "url": "https://github.com/Ithakur2327/QueryPilot",
+      "cta": "View on GitHub",
+      "alt": "QueryPilot: Ask your database questions in plain English. It writes the SQL, validates it with SQLGlot, waits for human review, runs it on the supported databases and explains the result. LangGraph retries and corrects queries that fail."
+    },
+    {
+      "id": "ivision",
+      "name": "I.Vision",
+      "repo": "I.Vision",
+      "pitch": "Your own knowledge, searchable by chat. Feed it PDFs, docs, slides, websites and YouTube transcripts; it retrieves the best-matching chunks, streams the answer with cited sources, and says so when it doesn’t know instead of guessing.",
+      "tags": [
+        "Python",
+        "FastAPI",
+        "Next.js",
+        "Qdrant",
+        "PostgreSQL",
+        "Groq"
+      ],
+      "url": "https://github.com/Ithakur2327/I.Vision",
+      "cta": "View on GitHub",
+      "alt": "I.Vision: Your own knowledge, searchable by chat. Feed it PDFs, docs, slides, websites and YouTube transcripts; it retrieves the best-matching chunks, streams the answer with cited sources, and says so when it doesn’t know instead of guessing."
+    },
+    {
+      "id": "healthnex",
+      "name": "HealthnexAI",
+      "repo": "HealthnexAI",
+      "pitch": "Health risk assessment from lifestyle and family history. ML models estimate risk for diabetes, heart disease, blood pressure, obesity and mental health, and an LLM assistant explains the result and builds a personal prevention plan.",
+      "tags": [
+        "React",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "ML models",
+        "LLM APIs"
+      ],
+      "url": "https://github.com/Ithakur2327/HealthnexAI",
+      "cta": "View on GitHub",
+      "alt": "HealthnexAI: Health risk assessment from lifestyle and family history. ML models estimate risk for diabetes, heart disease, blood pressure, obesity and mental health, and an LLM assistant explains the result and builds a personal prevention plan."
+    }
+  ],
+  "stack": [
+    {
+      "title": "Languages",
+      "items": [
+        [
+          "Python",
+          "python"
+        ],
+        [
+          "TypeScript",
+          "typescript"
+        ],
+        [
+          "JavaScript",
+          "javascript"
+        ],
+        [
+          "Java",
+          "java"
+        ],
+        [
+          "C++",
+          "cpp"
+        ]
+      ]
+    },
+    {
+      "title": "Frontend",
+      "items": [
+        [
+          "HTML5",
+          "html5"
+        ],
+        [
+          "CSS3",
+          "css3"
+        ],
+        [
+          "React",
+          "react"
+        ],
+        [
+          "Next.js",
+          "nextjs"
+        ],
+        [
+          "Tailwind CSS",
+          "tailwind"
+        ]
+      ]
+    },
+    {
+      "title": "Backend and data",
+      "items": [
+        [
+          "FastAPI",
+          "fastapi"
+        ],
+        [
+          "REST APIs",
+          "rest"
+        ],
+        [
+          "PostgreSQL",
+          "postgres"
+        ],
+        [
+          "MySQL",
+          "mysql"
+        ],
+        [
+          "MongoDB",
+          "mongodb"
+        ]
+      ]
+    },
+    {
+      "title": "AI engineering",
+      "items": [
+        [
+          "LangChain",
+          "langchain"
+        ],
+        [
+          "LangGraph",
+          "langgraph"
+        ],
+        [
+          "RAG",
+          "rag"
+        ],
+        [
+          "Vector DBs",
+          "vector"
+        ],
+        [
+          "LLM APIs",
+          "llm"
+        ]
+      ]
+    },
+    {
+      "title": "DevOps and tools",
+      "items": [
+        [
+          "Docker",
+          "docker"
+        ],
+        [
+          "Kubernetes",
+          "kubernetes"
+        ],
+        [
+          "AWS",
+          "cloud"
+        ],
+        [
+          "Git",
+          "git"
+        ],
+        [
+          "GitHub",
+          "github"
+        ],
+        [
+          "VS Code",
+          "vscode"
+        ],
+        [
+          "Postman",
+          "postman"
+        ],
+        [
+          "Vercel",
+          "vercel"
+        ]
+      ]
+    },
+    {
+      "title": "CS fundamentals",
+      "items": [
+        [
+          "DSA",
+          "dsa"
+        ],
+        [
+          "OOP",
+          "oop"
+        ],
+        [
+          "System design",
+          "sysdesign",
+          "HLD and LLD"
+        ],
+        [
+          "Operating systems",
+          "os"
+        ],
+        [
+          "DBMS",
+          "dbms"
+        ],
+        [
+          "Networks",
+          "network"
+        ]
+      ]
+    }
+  ],
+  "counter": {
+    "user": "Ithakur2327",
+    "base": 500,
+    "color": "4f6bd8"
+  }
+}
