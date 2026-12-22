@@ -221,13 +221,90 @@ export function loopDiagram(cx, cy, hw, hh, steps) {
 // ---- hero: what I can build, as a small architecture: frontend, backend and deployment, with the agent and RAG layer and design.
 export function archDiagram(SW) {
   setPal(K.blue, K.teal, false);
-  const c = [SW * .18, SW * .5, SW * .82], r = [44, 124, 204];
-  const N = (id, x, y, label, tone) => ({ id, shape: "rect", x, y, w: 92, h: 36, label, size: 8.5, tone });
+  // a request enters at the top left and flows right, then down into retrieval and the model; deployment hosts the frontend
+  const X = [37, 37 + (SW - 74) / 3, 37 + 2 * (SW - 74) / 3, 37 + (SW - 74)], Y = [40, 118, 196], W = 70, H = 36;
+  const N = (id, x, y, label, tone, extra = {}) => ({ id, shape: "rect", x, y, w: W, h: H, label, size: 8.5, tone, ...extra });
   const nodes = [
-    N("fe", c[0], r[0], "Frontend"), N("be", c[1], r[0], "Backend"), N("sd", c[2], r[0], "System\ndesign"),
-    N("ag", c[0], r[1], "AI\nagents"), N("rg", c[1], r[1], "RAG\nsystem"), N("sa", c[2], r[1], "System\narchitecture", "gold"),
-    N("dp", c[1], r[2], "Deployment", "gold"),
+    N("u", X[0], Y[0], "User"),
+    N("fe", X[1], Y[0], "Frontend"),
+    N("be", X[2], Y[0], "Backend\nAPI"),
+    N("ag", X[3], Y[0], "Agent"),
+    N("vd", X[2], Y[1], "Vector\nDB"),
+    N("rg", X[3], Y[1], "RAG"),
+    N("lm", X[3], Y[2], "LLM", "gold"),
+    N("dp", (X[0] + X[1]) / 2, Y[2], "Deployment", "", { w: X[1] - X[0] + W + 4, sub: "Docker · AWS", label: "Deployment" }),
   ];
-  const edges = [{ from: "fe", to: "be" }, { from: "be", to: "sd" }, { from: "be", to: "rg" }, { from: "sd", to: "sa" }, { from: "ag", to: "rg" }, { from: "rg", to: "sa" }, { from: "rg", to: "dp" }];
-  return flow(nodes, edges);
+  const edges = [
+    { from: "u", to: "fe" }, { from: "fe", to: "be" }, { from: "be", to: "ag" },
+    { from: "ag", to: "rg" }, { from: "rg", to: "vd" }, { from: "rg", to: "lm" },
+    { from: [X[1], Y[0] + H / 2], to: [X[1], Y[2] - H / 2], dash: 1, arrow: false },
+  ];
+  return flow(nodes, edges, { over: MO("one request, end to end", SW / 2, 224, { anchor: "middle", size: 8, fill: K.dim }) });
+}
+
+// ---- hero: a small hub. "me" sits in the middle and six things I work with hang off it; lights travel out along each spoke.
+export function hubDiagram(SW, SH) {
+  setPal(K.blue, K.teal, false);
+  const cx = SW / 2, cy = SH / 2, rx = SW / 2 - 52, ry = SH / 2 - 24;
+  const items = [["Frontend", ""], ["Backend", ""], ["Agents", "gold"], ["RAG", ""], ["Deployment", ""], ["System design", ""]];
+  const ang = [-90, -30, 30, 90, 150, 210];
+  const nodes = [{ id: "me", shape: "circle", x: cx, y: cy, r: 20 }], edges = [];
+  items.forEach(([label, tone], i) => {
+    const a = (ang[i] * Math.PI) / 180;
+    nodes.push({ id: "n" + i, shape: "rect", x: cx + rx * Math.cos(a), y: cy + ry * Math.sin(a), w: 96, h: 26, label, size: 8.5, tone });
+    edges.push({ from: "me", to: "n" + i });
+  });
+  return flow(nodes, edges, { over: T("me", cx, cy + 3.5, { size: 10.5, weight: 700, anchor: "middle", fill: "#fff" }) });
+}
+
+// ---- the agent core: an arc reactor. A segmented ring turns slowly around a bright core that breathes.
+function reactor(o) {
+  const x = o.x, y = o.y, R = 22, c = PAL.hi, base = PAL.base;
+  return `<circle cx="${x}" cy="${y}" r="${R}" fill="${NF}" stroke="${c}" stroke-width="1.6" stroke-opacity=".9"/>`
+    + `<circle cx="${x}" cy="${y}" r="${R - 5}" fill="none" stroke="${base}" stroke-width="2" stroke-dasharray="6 5" stroke-opacity=".9"><animateTransform attributeName="transform" type="rotate" from="0 ${x} ${y}" to="360 ${x} ${y}" dur="10s" repeatCount="indefinite"/></circle>`
+    + `<circle cx="${x}" cy="${y}" r="9" fill="${c}" fill-opacity=".22"/>`
+    + `<circle cx="${x}" cy="${y}" r="5" fill="${c}"><animate attributeName="r" values="4;6.5;4" dur="2.6s" repeatCount="indefinite"/></circle>`
+    + `<circle cx="${x}" cy="${y}" r="2" fill="#fff"/>`;
+}
+
+// ---- hero (desktop): one compact flow under the name. Mono chips and small dots instead of big boxes; the reactor at its
+// centre is the agents core. idea -> design -> frontend/backend -> agents -> test -> launch, with RAG feeding the agents.
+export function flowHero() {
+  setPal(K.blue, K.teal, false);
+  const nodes = [
+    { id: "id", shape: "circle", x: 14, y: 46, r: 6, solid: true, cap: "idea", capY: 62 },
+    { id: "de", shape: "chip", x: 100, y: 46, w: 62, h: 22, label: "design", size: 8.5 },
+    { id: "fe", shape: "chip", x: 228, y: 22, w: 84, h: 22, label: "frontend", size: 8.5 },
+    { id: "be", shape: "chip", x: 228, y: 70, w: 84, h: 22, label: "backend", size: 8.5 },
+    { id: "ag", shape: "custom", x: 320, y: 46, w: 36, h: 36, draw: reactor },
+    { id: "rg", shape: "chip", x: 320, y: 98, w: 56, h: 22, label: "RAG", size: 8.5 },
+    { id: "te", shape: "diamond", x: 398, y: 46, w: 46, h: 32, tone: "gold", label: "test", size: 8 },
+    { id: "ln", shape: "circle", x: 466, y: 46, r: 6, solid: true, cap: "launch", capY: 62 },
+  ];
+  const edges = [
+    { from: "id", to: "de" }, { from: "de", to: "fe" }, { from: "de", to: "be" }, { from: "fe", to: "ag" }, { from: "be", to: "ag" },
+    { from: "ag", to: "te" }, { from: "te", to: "ln" }, { from: "ag", to: "rg", bi: true },
+    { from: "te", to: "de", via: [[398, 118], [100, 118]], dash: 1, tone: "gold", label: { t: "fix", x: 250, y: 116 } },
+  ];
+  return flow(nodes, edges, { over: MO("agents", 320, 20, { anchor: "middle", size: 8, fill: K.aqua }) + MO("open for roles", 466, 84, { anchor: "middle", size: 8, fill: K.teal }) });
+}
+
+// ---- hero (phone): the same flow, stacked to fit a narrow card. The fix loop is left out here to keep the phone clean.
+export function flowMobile() {
+  setPal(K.blue, K.teal, false);
+  const nodes = [
+    { id: "id", shape: "circle", x: 34, y: 30, r: 7, solid: true, cap: "idea", capY: 46 },
+    { id: "de", shape: "rect", x: 132, y: 30, w: 84, h: 28, label: "design", size: 9 },
+    { id: "fe", shape: "rect", x: 88, y: 96, w: 112, h: 32, label: "frontend", sub: "React · Next.js" },
+    { id: "be", shape: "rect", x: 252, y: 96, w: 112, h: 32, label: "backend", sub: "FastAPI · Node" },
+    { id: "ag", shape: "custom", x: 170, y: 166, w: 44, h: 44, draw: reactor },
+    { id: "rg", shape: "rect", x: 292, y: 166, w: 72, h: 26, label: "RAG", size: 9 },
+    { id: "te", shape: "diamond", x: 170, y: 224, w: 60, h: 36, tone: "gold", label: "test", size: 8.5 },
+    { id: "ln", shape: "circle", x: 262, y: 224, r: 7, solid: true, cap: "launch", capY: 240 },
+  ];
+  const edges = [
+    { from: "id", to: "de" }, { from: "de", to: "fe" }, { from: "de", to: "be" }, { from: "fe", to: "ag" }, { from: "be", to: "ag" },
+    { from: "ag", to: "te" }, { from: "te", to: "ln" }, { from: "ag", to: "rg", bi: true },
+  ];
+  return flow(nodes, edges, { over: MO("agents", 130, 170, { anchor: "end", size: 8.5, fill: K.aqua }) + MO("open for roles", 262, 196, { anchor: "middle", size: 8.5, fill: K.teal }) });
 }

@@ -24,35 +24,22 @@ export function focus(P, L) {
 // Tools: every skill as icon + name, packed tight in rows (desktop: inline and short; phone: a larger 5-column grid).
 export function tools(P, L) {
   const d = L.k === "d", w = L.w - 2 * L.inset, cx = L.inset, items = P.stack.flatMap((r) => r.items);
-  if (d) {
-    const fs = 10.5, IC = 17, pad = 22, gapX = 14, rowH = 32, top = 14, maxX = w - pad;
-    let x = pad, row = 0; const place = [];
-    items.forEach(([lb, ic]) => {
-      const cw = IC + 6 + measure(lb, { size: fs, weight: 600 }) + 14;
-      if (x + cw > maxX) { x = pad; row++; }
-      place.push({ lb, ic, x, row }); x += cw + gapX;
-    });
-    const H = top + (row + 1) * rowH + 10;
-    const { cv, y0 } = boxed("tools", "Tools I build with", "", H, L);
-    panel(cv, cx, y0, w, H, 14, "Tools I build with");
-    let o = "";
-    place.forEach(({ lb, ic, x: px, row: rr }, i) => {
-      const y = top + rr * rowH, dd = 3.2 + (i % 3) * .3;
-      o += `<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -2.2;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="${dd}s" begin="-${((i * .37) % dd).toFixed(2)}s" repeatCount="indefinite"/>${icon(ic, px, y + (rowH - IC) / 2, IC, brandColor(ic))}</g>`;
-      o += T(lb, px + IC + 6, y + rowH / 2 + fs * .36, { size: fs, weight: 600 });
-    });
-    cv.add(`<g transform="translate(${cx} ${y0})">${o}</g>`, [cx, y0, w, H]);
-    return cv;
-  }
-  const pad = 14, cols = 5, cell = (w - 2 * pad) / cols, rowH = 80, top = 14;
-  const H = top + Math.ceil(items.length / cols) * rowH + 10;
+  // chips sit close together and wrap like text; the phone uses smaller numbers so the section stays short
+  const S = d ? { fs: 10.5, IC: 17, pad: 22, gapX: 14, rowH: 32, top: 14, itemPad: 14, iconGap: 6, bottom: 10 } : { fs: 10, IC: 15, pad: 12, gapX: 8, rowH: 27, top: 10, itemPad: 9, iconGap: 5, bottom: 8 };
+  let x = S.pad, row = 0; const place = [];
+  items.forEach(([lb, ic]) => {
+    const cw = S.IC + S.iconGap + measure(lb, { size: S.fs, weight: 600 }) + S.itemPad;
+    if (x + cw > w - S.pad) { x = S.pad; row++; }
+    place.push({ lb, ic, x, row }); x += cw + S.gapX;
+  });
+  const H = S.top + (row + 1) * S.rowH + S.bottom;
   const { cv, y0 } = boxed("tools", "Tools I build with", "", H, L);
   panel(cv, cx, y0, w, H, 14, "Tools I build with");
   let o = "";
-  items.forEach(([lb, ic], i) => {
-    const col = i % cols, row = Math.floor(i / cols), x = pad + col * cell + cell / 2, y = top + row * rowH, dd = 3.2 + (i % 3) * .3;
-    o += `<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -2.6;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="${dd}s" begin="-${((i * .37) % dd).toFixed(2)}s" repeatCount="indefinite"/>${icon(ic, x - 14, y + 2, 28, brandColor(ic))}</g>`;
-    wrap(lb, cell - 4, { size: 10.5, weight: 600 }).forEach((l, k) => (o += T(l, x, y + 46 + k * 12, { size: 10.5, weight: 600, anchor: "middle" })));
+  place.forEach(({ lb, ic, x: px, row: rr }, i) => {
+    const y = S.top + rr * S.rowH, dd = 3.2 + (i % 3) * .3;
+    o += `<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" keyTimes="0;.5;1" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" dur="${dd}s" begin="-${((i * .37) % dd).toFixed(2)}s" repeatCount="indefinite"/>${icon(ic, px, y + (S.rowH - S.IC) / 2, S.IC, brandColor(ic))}</g>`;
+    o += T(lb, px + S.IC + S.iconGap, y + S.rowH / 2 + S.fs * .36, { size: S.fs, weight: 600 });
   });
   cv.add(`<g transform="translate(${cx} ${y0})">${o}</g>`, [cx, y0, w, H]);
   return cv;

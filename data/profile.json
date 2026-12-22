@@ -331,19 +331,19 @@
   "journey": [
     {
       "label": "Studying",
-      "sub": "B.Tech CSE (AI) · NIET"
+      "sub": "B.Tech CSE · DSA · DBMS"
     },
     {
       "label": "Practising",
-      "sub": "{lc} LeetCode problems"
+      "sub": "C++ · DSA · {lc} LeetCode"
     },
     {
       "label": "Freelancing",
-      "sub": "full-stack · Dec 2025"
+      "sub": "React · Next.js · FastAPI"
     },
     {
       "label": "Building",
-      "sub": "agents · RAG · agentic AI",
+      "sub": "agents · RAG · LangGraph",
       "now": true
     },
     {

@@ -17,9 +17,9 @@ function windows(x, yy, a2, b2, h, key) {
   for (let r = 0; r < rows; r++) for (const face of [0, 1]) for (let c = 0; c < 2; c++) {
     const u0 = .17 + c * .42, u1 = u0 + .25, v0 = 4 + r * 4.6, v1 = v0 + 2.2, xs = face ? x : x - a2, yb = (u) => (face ? yy + b2 * (1 - u) : yy + b2 * u);
     const p = `M${f(xs + u0 * a2)} ${f(yb(u0) - v0)}L${f(xs + u1 * a2)} ${f(yb(u1) - v0)}L${f(xs + u1 * a2)} ${f(yb(u1) - v1)}L${f(xs + u0 * a2)} ${f(yb(u0) - v1)}Z`;
-    if (hz(key + r + face + c) < .45) lit += p; else dark += p;
+    lit += p; // every window is lit
   }
-  return `<path d="${dark}" fill="#000" fill-opacity=".3"/><path d="${lit}" fill="#D5F6FF" fill-opacity=".78"/>`;
+  return `<path d="${lit}" fill="#EEFBFF" fill-opacity=".95"/>`;
 }
 
 export function contrib(P, s, L) {
@@ -41,38 +41,32 @@ export function contrib(P, s, L) {
   ground += `<polygon points="${pl([A3, A2, dn(A2), dn(A3)])}" fill="#161c28"/><polygon points="${pl([A2, A1, dn(A1), dn(A2)])}" fill="#0c1018"/><polygon points="${pl([A0, A1, A2, A3])}" fill="#fff" fill-opacity=".03" stroke="#fff" stroke-opacity=".12" stroke-width=".6"/>`;
   const sorted = [...g].sort((p, q) => p.wk + p.dow - (q.wk + q.dow) || p.wk - q.wk);
   sorted.forEach((q) => { const [x, y] = Pt(q.wk, q.dow); ground += `<polygon points="${pl([[x, y], [x + a, y + b], [x, y + 2 * b], [x - a, y + b]])}" fill="#fff" fill-opacity="${q.n ? .02 : .045}" stroke="#fff" stroke-opacity=".05" stroke-width=".4"/>`; });
-  // buildings: faces grow from the ground (animated `points`); the final geometry is also the static attribute
+  // buildings: each one is a single group that rises from its base with one smooth scale animation; faces, windows and roof move together
   const act = sorted.filter((q) => q.n), tall = new Set([...act].sort((p, q) => q.n - p.n).slice(0, 3).map((q) => q.date));
-  const A = (v0, v1, t0, t1) => `<animate attributeName="points" values="${v0};${v0};${v1};${v1}" keyTimes="0;${g3(t0)};${g3(t1)};1" calcMode="spline" keySplines="0 0 1 1;.22 1 .36 1;0 0 1 1" dur="${DUR}s" repeatCount="indefinite"/>`;
-  const fade = (t1, o = .02) => `<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;${g3(t1)};${g3(t1 + o)};1" dur="${DUR}s" repeatCount="indefinite"/>`;
-  let sh = "", bd = "", mk = "", best = null;
+  let city = "", mk = "", best = null;
   act.forEach((q) => {
     const [x, y] = Pt(q.wk, q.dow), yy = y + b, v = Math.min(1, q.n / cap), h = 3 + v * hs, a2 = a * .86, b2 = b * .86, l = Math.min(q.n, cap), col = ncol(q.n);
     const dl = q.wk / WK * 3.2 + q.dow * .04, t0 = dl / DUR, t1 = (dl + RISE) / DUR;
-    const geo = (hh) => ({
-      L: pl([[x - a2, yy - hh], [x, yy + b2 - hh], [x, yy + b2], [x - a2, yy]]), R: pl([[x + a2, yy - hh], [x, yy + b2 - hh], [x, yy + b2], [x + a2, yy]]), T: pl([[x, yy - b2 - hh], [x + a2, yy - hh], [x, yy + b2 - hh], [x - a2, yy - hh]]),
-      S: (() => { const Ls = hh * .5, sx = Ls * .9, sy = Ls * .42; return pl([[x, yy + b2], [x + a2, yy], [x + a2 + sx, yy + sy], [x + sx, yy + b2 + sy]]); })(),
-    }), G0 = geo(0), G1 = geo(h);
+    let inner = "";
     if (d) {
-      sh += `<polygon points="${G1.S}" fill="#000" fill-opacity=".3">${A(G0.S, G1.S, t0, t1)}</polygon>`;
-      if (v > .6) sh += `<ellipse cx="${f(x)}" cy="${f(yy + b2)}" rx="${f(a * 2.4)}" ry="${f(b * 2.8)}" fill="url(#gw)">${fade(t1, .01)}</ellipse>`;
+      const Ls = h * .5, sx = Ls * .9, sy = Ls * .42;
+      inner += `<polygon points="${pl([[0, b2], [a2, 0], [a2 + sx, sy], [sx, b2 + sy]])}" fill="#000" fill-opacity=".3"/>`;
+      if (v > .6) inner += `<ellipse cx="0" cy="${f(b2)}" rx="${f(a * 2.4)}" ry="${f(b * 2.8)}" fill="url(#gw)"/>`;
     }
-    bd += `<polygon points="${G1.L}" fill="url(#bl${l})">${A(G0.L, G1.L, t0, t1)}</polygon><polygon points="${G1.R}" fill="url(#br${l})">${A(G0.R, G1.R, t0, t1)}</polygon>`;
-    if (d) {
-      const e0 = yy + b2, e1 = yy + b2 - h;
-      bd += `<line x1="${f(x)}" y1="${f(e0)}" x2="${f(x)}" y2="${f(e1)}" stroke="#fff" stroke-opacity=".26" stroke-width=".6"><animate attributeName="y2" values="${f(e0)};${f(e0)};${f(e1)};${f(e1)}" keyTimes="0;${g3(t0)};${g3(t1)};1" calcMode="spline" keySplines="0 0 1 1;.22 1 .36 1;0 0 1 1" dur="${DUR}s" repeatCount="indefinite"/></line>`;
-      if (v > .3) bd += `<g>${fade(t1)}${windows(x, yy, a2, b2, h, q.date)}</g>`;
-      else if (h > 12) { let st = ""; for (let r = 5.5; r < h - 2; r += 5.5) st += `M${f(x - a2)} ${f(yy - h + r)}L${f(x)} ${f(yy + b2 - h + r)}M${f(x + a2)} ${f(yy - h + r)}L${f(x)} ${f(yy + b2 - h + r)}`; bd += `<path d="${st}" stroke="#000" stroke-opacity=".17" stroke-width=".5">${fade(t1)}</path>`; }
-    }
-    bd += `<polygon points="${G1.T}" fill="${mix(col, "#ffffff", .12)}" stroke="#fff" stroke-opacity=".32" stroke-width=".5">${A(G0.T, G1.T, t0, t1)}</polygon>`;
-    if (d && tall.has(q.date)) bd += `<g>${fade(t1)}<path d="M${f(x)} ${f(yy - h)}V${f(yy - h - 11)}" stroke="#E6EEFF" stroke-opacity=".6" stroke-width=".7"/><circle cx="${f(x)}" cy="${f(yy - h - 11.5)}" r="1.2" fill="${PEAK}"><animate attributeName="opacity" values="1;.15;1" dur="1.8s" repeatCount="indefinite"/></circle></g>`;
+    inner += `<polygon points="${pl([[-a2, -h], [0, b2 - h], [0, b2], [-a2, 0]])}" fill="url(#bl${l})"/><polygon points="${pl([[a2, -h], [0, b2 - h], [0, b2], [a2, 0]])}" fill="url(#br${l})"/>`;
+    if (v > .3 && h > 12) inner += windows(0, 0, a2, b2, h, q.date);
+    else if (h > 12) { let st = ""; for (let r = 5.5; r < h - 2; r += 5.5) st += `M${f(-a2)} ${f(-h + r)}L0 ${f(b2 - h + r)}M${f(a2)} ${f(-h + r)}L0 ${f(b2 - h + r)}`; inner += `<path d="${st}" stroke="#000" stroke-opacity=".17" stroke-width=".5"/>`; }
+    if (d) inner += `<line x1="0" y1="${f(b2)}" x2="0" y2="${f(b2 - h)}" stroke="#fff" stroke-opacity=".26" stroke-width=".6"/>`;
+    if (d && tall.has(q.date)) inner += `<path d="M0 ${f(-h)}V${f(-h - 11)}" stroke="#E6EEFF" stroke-opacity=".6" stroke-width=".7"/><circle cx="0" cy="${f(-h - 11.5)}" r="1.2" fill="${PEAK}"/>`;
+    inner += `<polygon points="${pl([[0, -b2 - h], [a2, -h], [0, b2 - h], [-a2, -h]])}" fill="${mix(col, "#ffffff", .12)}" stroke="#fff" stroke-opacity=".32" stroke-width=".5"/>`;
+    city += `<g transform="translate(${f(x)} ${f(yy)})"><g><animateTransform attributeName="transform" type="scale" values="1 0;1 0;1 1;1 1" keyTimes="0;${g3(t0)};${g3(t1)};1" calcMode="spline" keySplines="0 0 1 1;.22 1 .36 1;0 0 1 1" dur="${DUR}s" repeatCount="indefinite"/>${inner}</g></g>`;
     if (q.date === s.best.date) best = { x, y: yy - h, t1 };
   });
   if (best) {
     const tag = `${s.best.n} · ${fdate(s.best.date)}`, fs = d ? 8.5 : 8, tw = 16 + measure(tag, { font: "mono", size: fs, weight: 500 }), ly = best.y - (d ? 46 : 36), bx = best.x, lh = d ? 18 : 16;
     mk = `<g><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;${g3(best.t1)};${g3(best.t1 + .03)};1" dur="${DUR}s" repeatCount="indefinite"/><path d="M${f(bx)} ${f(best.y - 3)}V${f(ly + lh)}" stroke="${PEAK}" stroke-width="1" stroke-opacity=".9"/><circle cx="${f(bx)}" cy="${f(best.y)}" r="4.6" fill="none" stroke="${PEAK}" stroke-opacity=".8"><animate attributeName="r" values="4.6;9;4.6" dur="2.4s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".8;0;.8" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="${f(bx)}" cy="${f(best.y)}" r="1.9" fill="#fff"/><rect x="${f(bx - tw / 2)}" y="${f(ly)}" width="${f(tw)}" height="${lh}" rx="${lh / 2}" fill="rgba(6,10,14,.92)" stroke="${PEAK}" stroke-opacity=".85"/>${T(tag, f(bx), f(ly + lh / 2 + fs * .36), { size: fs, font: "mono", weight: 500, fill: "#F6EEFF", anchor: "middle" })}</g>`;
   }
-  let o = ground + `<g><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.87;.95;1" dur="${DUR}s" repeatCount="indefinite"/>${sh}${bd}${mk}</g>`;
+  let o = ground + `<g><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.87;.95;1" dur="${DUR}s" repeatCount="indefinite"/>${city}</g>${mk}`;
   const cs = s.currentStreak ?? 0, stats = [[fmt(s.total), "contributions in 12 months"], [fmt(s.active), "days with a contribution"], [String(s.longestStreak), "days, longest streak"]];
   const box = (x, yy, bw, dot, k, v) => `<rect x="${x + .5}" y="${yy + .5}" width="${bw}" height="34" rx="9" fill="rgba(0,0,0,.3)" stroke="${K.blue}" stroke-opacity=".28"/><circle cx="${x + 13}" cy="${yy + 12}" r="2.7" fill="${dot}"/>` + MO(k, x + 21, yy + 15, { size: d ? 7.5 : 8.5 }) + T(v, x + 13, yy + 28, { size: d ? 10.5 : 11.5, font: "mono", weight: 500, fill: K.pearl });
   if (d) {

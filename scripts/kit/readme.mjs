@@ -3,7 +3,7 @@
 // button, a header with its links) join into a single seamless picture. Each slice exists for desktop and for phones (<= 640px),
 // and for dark and light pages where the title is drawn; <picture> picks the right one.
 const A = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
-const src = (f) => `assets/${f}`, MOB = "(max-width: 640px)";
+const src = (f) => `assets/${f}`, MOB = "(max-width: 480px)";
 
 function tag(pp, alt, width) {
   const { d, m } = pp, attrs = `alt="${A(alt)}" width="${width}" align="top"`;

@@ -18,7 +18,7 @@ export function statsCP(P, S, L) {
   glass(cv, cx, y0, w, LH, 14, "LeetCode");
   const split = Lc.live && Lc.easy != null, solved = lcSolved(Lc), plus = !split && Lc.plus ? "+" : "", k = Lc.contest;
   const G = d ? { tx: 28, ty: 48, ts: 22, hy: 66, dx: 112, dy: 158, r: 50, sw: 13, ss: 26, b0: 220, b1: 470, by: 104, bp: 44, ls: 11, ns: 17, of: 27, px: 498, py: 30, pw: 228, ph: 192, rs: 36, o: [24, 70, 88, 112, 168], c0: 34, c1: 22 }
-    : { tx: 16, ty: 38, ts: 20, hy: 53, dx: 78, dy: 124, r: 40, sw: 10, ss: 24, b0: 150, b1: 360, by: 92, bp: 46, ls: 11.5, ns: 18, of: 27, px: 14, py: 230, pw: 352, ph: 146, rs: 36, o: [22, 62, 78, 92, 130], c0: 44, c1: 22 };
+    : { tx: 16, ty: 38, ts: 20, hy: 53, dx: 78, dy: 124, r: 40, sw: 10, ss: 24, b0: 150, b1: 360, by: 92, bp: 46, ls: 11.5, ns: 18, of: 27, px: 14, py: 230, pw: 344, ph: 146, rs: 36, o: [22, 62, 78, 92, 130], c0: 44, c1: 22 };
   const tt = measure("LeetCode", { font: "display", weight: 800, size: G.ts });
   let o = T("LeetCode", G.tx, G.ty, { size: G.ts, font: "display", weight: 800, fill: "#fff" }) + arrowUp(G.tx + tt + 8, G.ty - 14, 9, K.aqua) + T("@" + P.leetcode.user, G.tx + 1, G.hy, { size: d ? 10 : 9.5, fill: K.mist });
   const Lc2 = 2 * Math.PI * G.r, parts = [["Easy", Lc.easy, Lc.totals?.easy, K.teal], ["Medium", Lc.medium, Lc.totals?.medium, K.blue], ["Hard", Lc.hard, Lc.totals?.hard, K.wine]];

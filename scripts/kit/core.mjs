@@ -8,7 +8,7 @@ import { txt, measure, wrap } from "../lib/type.mjs";
 export { measure, wrap };
 export const LAY = {
   d: { k: "d", w: 800, head: 50, marg: 18, padb: 16, inset: 24, minband: 62 }, // desktop: the README column is ~830px wide
-  m: { k: "m", w: 400, head: 46, marg: 14, padb: 14, inset: 10, minband: 40 }, // phones (<= 640px wide): ~350px column, so 1 design px is ~0.9 real px
+  m: { k: "m", w: 380, head: 46, marg: 6, padb: 14, inset: 4, minband: 40 }, // phones (<= 640px wide): ~350px column, so 1 design px is ~0.9 real px
 };
 // Palette: blue is the base; teal and wine are the accents (no orange or pink anywhere).
 export const K = { pearl: "#F4F6FD", mist: "#C5CCE0", dim: "#9AA4BE", blue: "#8FAEFF", aqua: "#C2D3FF", acc: "#B3375A", accHi: "#E4779A", wine: "#B3375A", wineLo: "#7A1F3A", teal: "#2DD4BF", tealHi: "#99F6E4", vio: "#A78BFA" };
